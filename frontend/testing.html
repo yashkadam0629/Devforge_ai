@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing · DevForge AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <div class="page-header">
+      <div><h1>Testing</h1><p id="t-exec">Results from real test runs in the sandbox.</p></div>
+      <div class="toolbar"><div id="picker"></div><button class="btn btn-primary" id="rerun">Run tests again</button></div>
+    </div>
+    <section class="grid grid-4" style="margin-bottom:16px">
+      <div class="card stat"><div class="stat-label">Total tests</div><div class="stat-value" id="t-total">–</div></div>
+      <div class="card stat"><div class="stat-label"><span class="dot success"></span>Passed</div><div class="stat-value" id="t-passed">–</div></div>
+      <div class="card stat"><div class="stat-label"><span class="dot danger"></span>Failed / errors</div><div class="stat-value" id="t-failed">–</div></div>
+      <div class="card stat"><div class="stat-label">Skipped · coverage</div><div class="stat-value" id="t-skipped">–</div></div>
+    </section>
+    <section class="grid grid-4" style="margin-bottom:16px">
+      <div class="card stat"><div class="stat-label"><span class="dot warning"></span>Bugs identified</div><div class="stat-value" id="b-found">–</div></div>
+      <div class="card stat"><div class="stat-label"><span class="dot success"></span>Bugs resolved</div><div class="stat-value" id="b-fixed">–</div></div>
+      <div class="card stat"><div class="stat-label"><span class="dot danger"></span>Security findings</div><div class="stat-value" id="s-count">–</div></div>
+      <div class="card stat"><div class="stat-label">Dependency scan</div><div class="stat-value" id="s-deps" style="font-size:18px">–</div></div>
+    </section>
+    <section class="grid grid-main">
+      <div class="stack">
+        <div class="card"><div class="card-header"><h2>Latest run</h2><span class="muted" id="run-id"></span></div><div id="results"></div></div>
+        <div class="card"><div class="card-header"><h2>Security findings</h2></div><div id="security"></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><div class="card-header"><h2>Debugging history</h2></div><div id="debug"></div></div>
+        <div class="card"><div class="card-header"><h2>Run history</h2></div><div id="history"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="js/app.js"></script>
+<script src="js/websocket.js"></script>
+<script src="js/testing.js"></script>
+</body>
+</html>

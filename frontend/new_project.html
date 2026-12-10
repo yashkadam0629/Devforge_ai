@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Project · DevForge AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" style="max-width:920px">
+    <div class="page-header">
+      <div>
+        <h1>New project</h1>
+        <p>Describe what you want built. The more specific, the fewer clarifying questions the agents will need.</p>
+      </div>
+    </div>
+
+    <form class="card form" id="project-form" novalidate>
+      <div class="field">
+        <label for="description">Application description</label>
+        <textarea class="textarea hero" id="description" name="description" required minlength="10"
+          placeholder="Describe the application you want to build..."></textarea>
+        <span class="error-text hidden" data-error="description"></span>
+      </div>
+
+      <div class="field">
+        <label for="name">Application name</label>
+        <input class="input" id="name" name="name" required minlength="2" maxlength="120" placeholder="e.g. FoodDash">
+        <span class="error-text hidden" data-error="name"></span>
+      </div>
+
+      <div class="field">
+        <label for="requirements">Detailed requirements <span class="faint">(optional)</span></label>
+        <textarea class="textarea" id="requirements" name="requirements" placeholder="User roles, key screens, integrations, constraints…"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="language">Backend language</label>
+          <select class="select" id="language" name="language"><option value="python">Python (FastAPI)</option></select>
+        </div>
+        <div class="field">
+          <label for="database_choice">Database</label>
+          <select class="select" id="database_choice" name="database_choice">
+            <option value="sqlite">SQLite</option><option value="postgresql">PostgreSQL</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="llm_provider">LLM provider</label>
+          <select class="select" id="llm_provider" name="llm_provider"></select>
+          <span class="hint" id="provider-hint"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="additional_instructions">Additional instructions <span class="faint">(optional)</span></label>
+        <textarea class="textarea" id="additional_instructions" name="additional_instructions" style="min-height:72px"
+          placeholder="Anything the agents should always follow, e.g. 'use British English in the UI'."></textarea>
+        <span class="hint">Frontend defaults to HTML, CSS and vanilla JavaScript.</span>
+      </div>
+
+      <div class="field">
+        <label class="row" style="font-weight:500"><input type="checkbox" name="wait_for_clarifications" checked> Pause so I can answer the Project Manager's clarifying questions</label>
+        <label class="row" style="font-weight:500"><input type="checkbox" name="approve_architecture"> Let me approve the architecture before code is generated</label>
+      </div>
+
+      <div class="row">
+        <span class="muted" id="form-status"></span>
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-lg" type="submit" id="submit">Generate Application</button>
+      </div>
+    </form>
+  </main>
+</div>
+<script src="js/app.js"></script>
+<script src="js/websocket.js"></script>
+<script src="js/project.js"></script>
+</body>
+</html>

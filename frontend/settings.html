@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · DevForge AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" style="max-width:1040px">
+    <div class="page-header">
+      <div><h1>Settings</h1><p>LLM providers, defaults and execution limits.</p></div>
+      <button class="btn btn-primary" id="save">Save changes</button>
+    </div>
+
+    <div class="stack">
+      <section class="card">
+        <div class="card-header"><h2>LLM providers</h2><span class="muted">Keys are encrypted at rest and never shown again after saving</span></div>
+        <div id="providers"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header"><h2>Agents</h2><span class="muted">Optional agents can be switched off; required agents always run</span></div>
+        <div id="agent-config"></div>
+      </section>
+
+      <section class="grid grid-2">
+        <div class="card form">
+          <h2>Defaults</h2>
+          <div class="field"><label for="default_provider">Default LLM provider</label><select class="select" id="default_provider"></select></div>
+          <div class="field"><label for="default_language">Default backend language</label>
+            <select class="select" id="default_language"><option value="python">Python</option></select></div>
+          <div class="field"><label for="default_database">Default database</label>
+            <select class="select" id="default_database"><option value="sqlite">SQLite</option><option value="postgresql">PostgreSQL</option></select></div>
+        </div>
+        <div class="card form">
+          <h2>Execution limits</h2>
+          <div class="field"><label for="max_parallel_agents">Max parallel agents</label><input class="input" type="number" min="1" max="16" id="max_parallel_agents"></div>
+          <div class="field"><label for="max_debug_retries">Max debugging retries per error</label><input class="input" type="number" min="0" max="10" id="max_debug_retries"></div>
+          <div class="field"><label for="execution_timeout_seconds">Sandbox execution timeout (seconds)</label><input class="input" type="number" min="10" max="3600" id="execution_timeout_seconds"></div>
+          <span class="hint faint">Applied by the orchestrator and sandbox as they arrive in Phases 3 and 5.</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/app.js"></script>
+<script src="js/websocket.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

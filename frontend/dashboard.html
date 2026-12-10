@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · DevForge AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <section class="card hero-card" style="margin-bottom:20px">
+      <h1>From idea to production, powered by AI agents.</h1>
+      <p>Describe an application and DevForge's specialised agents will plan, design, build, test and package it.</p>
+      <div class="row">
+        <a class="btn btn-primary btn-lg" href="new_project.html">Create New Project</a>
+        <span class="muted" id="llm-hint"></span>
+      </div>
+    </section>
+
+    <section class="grid grid-4" style="margin-bottom:20px">
+      <div class="card stat"><div class="stat-label"><span class="dot primary"></span>Total projects</div><div class="stat-value" id="stat-total">–</div></div>
+      <div class="card stat"><div class="stat-label"><span class="dot cyan"></span>Active</div><div class="stat-value" id="stat-active">–</div></div>
+      <div class="card stat"><div class="stat-label"><span class="dot success"></span>Completed</div><div class="stat-value" id="stat-completed">–</div></div>
+      <div class="card stat"><div class="stat-label"><span class="dot danger"></span>Failed</div><div class="stat-value" id="stat-failed">–</div></div>
+    </section>
+
+    <section class="grid grid-main">
+      <div class="stack">
+        <div class="card">
+          <div class="card-header"><h2>Recent projects</h2><span class="muted" id="projects-count"></span></div>
+          <div class="list" id="projects"><div class="empty">Loading…</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Activity</h2><span class="muted">Live from the event bus</span></div>
+          <div class="feed" id="feed"><div class="empty">No activity yet.</div></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-header"><h2>System status</h2></div>
+          <div class="list" id="system"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Agents</h2><span class="muted" id="agents-count"></span></div>
+          <div id="agents"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="js/app.js"></script>
+<script src="js/websocket.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

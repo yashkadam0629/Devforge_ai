@@ -1,0 +1,29 @@
+# Secrets
+.env
+.devforge_secret.key
+llm_pricing.json
+
+# Runtime data
+*.db
+*.db-shm
+*.db-wal
+logs/*
+!logs/.gitkeep
+generated_projects/*
+!generated_projects/.gitkeep
+knowledge_base/.index/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

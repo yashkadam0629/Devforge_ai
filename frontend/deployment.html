@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deployment · DevForge AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <div class="page-header">
+      <div><h1>Deployment</h1><p>Readiness, configuration and deployments. Nothing is deployed without your confirmation.</p></div>
+      <div class="toolbar"><div id="picker"></div></div>
+    </div>
+    <section class="grid grid-4" style="margin-bottom:16px">
+      <div class="card stat"><div class="stat-label">Deployment readiness</div><div class="stat-value" id="d-ready" style="font-size:22px">–</div></div>
+      <div class="card stat"><div class="stat-label">Build status</div><div id="d-build" style="margin-top:10px;font-weight:600">–</div></div>
+      <div class="card stat"><div class="stat-label">Configuration</div><div id="d-config" style="margin-top:10px;font-weight:600">–</div></div>
+      <div class="card stat"><div class="stat-label">Last deployment</div><div id="d-last" style="margin-top:10px;font-weight:600">–</div></div>
+    </section>
+    <section class="grid grid-main">
+      <div class="stack">
+        <div class="card"><div class="card-header"><h2>Readiness checks</h2></div><div class="list" id="checks"></div></div>
+        <div class="card"><div class="card-header"><h2>Deployment history</h2></div><div id="history"></div></div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-header"><h2>Deploy</h2></div>
+          <div class="field"><label for="provider">Provider</label><select class="select" id="provider"></select><span class="hint" id="provider-hint"></span></div>
+          <div class="row" style="margin-top:12px"><button class="btn btn-primary" id="deploy">Deploy…</button></div>
+          <div id="confirm" class="hidden" style="margin-top:14px"></div>
+        </div>
+        <div class="card"><div class="card-header"><h2>Generated configuration</h2></div><div class="list" id="files"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="js/app.js"></script>
+<script src="js/websocket.js"></script>
+<script src="js/deployment.js"></script>
+</body>
+</html>

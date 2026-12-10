@@ -1,0 +1,40 @@
+# DevForge AI with PostgreSQL. Usage: cp .env.example .env (add an LLM key), then `docker compose up --build`.
+services:
+  devforge:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://devforge:devforge@postgres:5432/devforge
+      HOST: 0.0.0.0
+      CORS_ORIGINS: http://localhost:8000
+    volumes:
+      - projects:/app/generated_projects
+      - logs:/app/logs
+      # Opt-in: let the sandbox start sibling containers (strongest isolation for generated code).
+      # This gives the platform control of the Docker daemon — enable only on a machine you control,
+      # then set SANDBOX_MODE=docker and build the runner image (see README).
+      # - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: devforge
+      POSTGRES_PASSWORD: devforge
+      POSTGRES_DB: devforge
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devforge"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  projects:
+  logs:
+  pgdata:

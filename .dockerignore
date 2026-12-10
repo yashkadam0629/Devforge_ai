@@ -1,0 +1,11 @@
+.git
+.env
+.devforge_secret.key
+*.db
+*.db-*
+logs/*
+generated_projects/*
+knowledge_base/.index
+**/__pycache__
+.pytest_cache
+tests
